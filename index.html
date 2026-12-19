@@ -1,1 +1,1204 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plagiarisme - Rovino Desta Orlando</title>
+
+<meta name="description" content="Buku digital tentang plagiarisme, literasi digital, dan etika akademik.">
+
+<!-- BOOTSTRAP 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #142438;
+  --navy-light: #203850;
+  --gold: #c6a76b;
+  --cream: #f7f5f0;
+  --text: #333b45;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #e9edf1;
+  color: var(--text);
+  line-height: 1.85;
+}
+
+h1, h2, h3, .serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar {
+  background: var(--navy);
+  padding: 15px 0;
+}
+
+.navbar-brand {
+  color: white !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: #dce2e8 !important;
+  font-size: 13px;
+}
+
+.nav-link:hover {
+  color: var(--gold) !important;
+}
+
+/* COVER */
+.cover {
+  min-height: 650px;
+  background: linear-gradient(
+    135deg,
+    #0c1b2c,
+    #203850
+  );
+  color: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 25px;
+}
+
+.cover::before {
+  content: "“";
+  position: absolute;
+  right: 5%;
+  top: 5%;
+  font-family: Georgia, serif;
+  font-size: 350px;
+  color: rgba(255,255,255,.035);
+}
+
+.cover h1 {
+  font-size: clamp(45px, 8vw, 85px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.cover-line {
+  width: 65px;
+  height: 3px;
+  background: var(--gold);
+  margin: 25px 0;
+}
+
+.cover-subtitle {
+  color: #d4dce5;
+  font-size: 17px;
+  max-width: 550px;
+}
+
+.author-cover {
+  margin-top: 85px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  padding-top: 20px;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+/* BOOK */
+.book-container {
+  max-width: 1000px;
+  margin: 55px auto;
+  background: white;
+  box-shadow: 0 15px 60px rgba(20,36,56,.09);
+}
+
+.book-section {
+  padding: 75px 9%;
+  border-bottom: 1px solid #e8e8e8;
+  scroll-margin-top: 85px;
+}
+
+.section-label {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.chapter-title {
+  font-size: clamp(30px, 5vw, 43px);
+  color: var(--navy);
+  margin: 12px 0 25px;
+  font-weight: 700;
+}
+
+.chapter-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 70px;
+  font-weight: 700;
+  color: #edf0f3;
+  line-height: 1;
+}
+
+.chapter-divider {
+  width: 55px;
+  height: 3px;
+  background: var(--gold);
+  margin-bottom: 30px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 23px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+p {
+  margin-bottom: 17px;
+  text-align: justify;
+}
+
+/* DAFTAR ISI */
+.toc a {
+  text-decoration: none;
+  color: var(--navy);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e8e8e8;
+  transition: .2s;
+}
+
+.toc a:hover {
+  color: #b18b4c;
+  padding-left: 7px;
+}
+
+.toc-number {
+  color: var(--gold);
+  font-weight: 700;
+  margin-right: 12px;
+}
+
+/* KOTAK KUTIPAN */
+.quote-box {
+  background: var(--cream);
+  border-left: 4px solid var(--gold);
+  padding: 25px 30px;
+  margin: 30px 0;
+  color: var(--navy);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+/* KARTU */
+.info-card {
+  background: #f7f8fa;
+  border: 1px solid #edf0f2;
+  border-radius: 10px;
+  padding: 22px;
+  margin: 15px 0;
+  height: 100%;
+}
+
+.info-card h3 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.info-card p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.number {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* PENUTUP */
+.closing {
+  background: var(--navy);
+  color: white;
+  padding: 60px 9%;
+  text-align: center;
+}
+
+.closing h2 {
+  color: var(--gold);
+}
+
+/* TOMBOL CETAK */
+.btn-gold {
+  background: var(--gold);
+  color: #17283b;
+  border: none;
+  font-weight: 700;
+  padding: 11px 25px;
+  border-radius: 5px;
+}
+
+.btn-gold:hover {
+  background: #dfc18b;
+  color: var(--navy);
+}
+
+/* FOOTER */
+.footer {
+  background: #101d2c;
+  color: #cbd2da;
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 13px;
+}
+
+.footer strong {
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.footer a {
+  color: #e4e9ef;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--gold);
+}
+
+/* BACK TO TOP */
+#backToTop {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all .3s ease;
+  z-index: 9999;
+}
+
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#backToTop:hover {
+  background: var(--navy);
+  color: var(--gold);
+  transform: translateY(-5px);
+}
+
+@media (max-width: 576px) {
+  .cover {
+    min-height: 570px;
+  }
+
+  .book-section {
+    padding: 50px 7%;
+  }
+
+  .chapter-number {
+    font-size: 55px;
+  }
+
+  .book-container {
+    margin: 20px 10px;
+  }
+
+  #backToTop {
+    width: 45px;
+    height: 45px;
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+/* PRINT PDF */
+@media print {
+  body {
+    background: white;
+  }
+
+  .navbar,
+  .print-button,
+  #backToTop {
+    display: none !important;
+  }
+
+  .book-container {
+    margin: 0;
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .cover {
+    min-height: 95vh;
+    break-after: page;
+  }
+
+  .book-section {
+    padding: 40px;
+  }
+
+  .closing {
+    break-before: page;
+  }
+
+  .footer {
+    background: white;
+    color: #333;
+  }
+
+  .footer strong,
+  .footer a {
+    color: #333;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="#home">
+      PLAGIARISME.
+    </a>
+
+    <button class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#pengantar">Pengantar</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#daftarisi">Daftar Isi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#bab1">BAB I</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#bab2">BAB II</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#bab3">BAB III</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#bab4">BAB IV</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#bab5">BAB V</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<header class="cover" id="home">
+  <div class="container position-relative">
+
+    <div class="section-label gold-text">
+      BUKU EDUKASI • LITERASI DIGITAL
+    </div>
+
+    <div class="cover-line"></div>
+
+    <h1>
+      PLAGIARISME<span class="gold-text">.</span>
+    </h1>
+
+    <p class="cover-subtitle mt-4">
+      KENALI, PAHAMI, DAN HINDARI
+    </p>
+
+    <p class="cover-subtitle">
+      Membangun Kejujuran dan Etika dalam Dunia Akademik.
+    </p>
+
+    <div class="author-cover">
+      DISUSUN OLEH<br>
+      <strong class="fs-5">ROVINO DESTA ORLANDO</strong>
+    </div>
+
+    <div class="mt-4 print-button">
+      <button class="btn btn-gold" onclick="window.print()">
+        Cetak / Simpan PDF
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main class="book-container">
+
+<!-- KATA PENGANTAR -->
+<section class="book-section" id="pengantar">
+
+  <div class="section-label">PEMBUKA</div>
+  <h2 class="chapter-title">Kata Pengantar</h2>
+  <div class="chapter-divider"></div>
+
+  <p>
+    Puji syukur ke hadirat Tuhan Yang Maha Esa karena atas
+    rahmat-Nya, buku yang berjudul "Plagiarisme: Kenali,
+    Pahami, dan Hindari" ini dapat disusun dengan baik.
+  </p>
+
+  <p>
+    Buku ini membahas tentang plagiarisme, mulai dari
+    pengertian, jenis-jenis, penyebab, dampak, hingga cara
+    menghindarinya. Plagiarisme merupakan salah satu
+    permasalahan yang sering ditemukan dalam dunia pendidikan,
+    khususnya ketika seseorang membuat tugas, makalah,
+    artikel, maupun karya ilmiah.
+  </p>
+
+  <p>
+    Di era digital, informasi dapat diperoleh dengan mudah
+    melalui internet. Namun, kemudahan tersebut juga dapat
+    meningkatkan risiko seseorang mengambil karya orang lain
+    tanpa mencantumkan sumbernya.
+  </p>
+
+  <p>
+    Melalui buku ini, penulis berharap pembaca dapat memahami
+    pentingnya kejujuran akademik dan membiasakan diri untuk
+    menghargai karya orang lain.
+  </p>
+
+  <p>
+    Penulis menyadari bahwa buku ini masih memiliki kekurangan.
+    Oleh karena itu, kritik dan saran yang membangun sangat
+    diharapkan demi penyempurnaan buku ini.
+  </p>
+
+  <p class="text-end mt-5">
+    Hormat penulis,<br>
+    <strong>Rovino Desta Orlando</strong>
+  </p>
+</section>
+
+<!-- DAFTAR ISI -->
+<section class="book-section" id="daftarisi">
+
+  <div class="section-label">NAVIGASI BUKU</div>
+  <h2 class="chapter-title">Daftar Isi</h2>
+  <div class="chapter-divider"></div>
+
+  <div class="toc">
+
+    <a href="#pengantar">
+      <span>Kata Pengantar</span>
+      <span>01</span>
+    </a>
+
+    <a href="#bab1">
+      <span><span class="toc-number">BAB I.</span>Mengenal Plagiarisme</span>
+      <span>02</span>
+    </a>
+
+    <a href="#bab2">
+      <span><span class="toc-number">BAB II.</span>Jenis-Jenis Plagiarisme</span>
+      <span>03</span>
+    </a>
+
+    <a href="#bab3">
+      <span><span class="toc-number">BAB III.</span>Penyebab dan Dampak Plagiarisme</span>
+      <span>04</span>
+    </a>
+
+    <a href="#bab4">
+      <span><span class="toc-number">BAB IV.</span>Cara Menghindari Plagiarisme</span>
+      <span>05</span>
+    </a>
+
+    <a href="#bab5">
+      <span><span class="toc-number">BAB V.</span>Plagiarisme di Era Digital</span>
+      <span>06</span>
+    </a>
+
+    <a href="#daftarpustaka">
+      <span>Daftar Pustaka</span>
+      <span>07</span>
+    </a>
+
+    <a href="#tentang">
+      <span>Tentang Penulis</span>
+      <span>08</span>
+    </a>
+
+  </div>
+
+  <div class="quote-box mt-5">
+    "Kejujuran adalah dasar dari setiap karya yang memiliki nilai."
+  </div>
+</section>
+
+<!-- BAB I -->
+<section class="book-section" id="bab1">
+
+  <div class="chapter-number">01</div>
+  <div class="section-label">BAB PERTAMA</div>
+
+  <h2 class="chapter-title">Mengenal Plagiarisme</h2>
+  <div class="chapter-divider"></div>
+
+  <h3>1.1 Pengertian Plagiarisme</h3>
+
+  <p>
+    Plagiarisme adalah tindakan mengambil atau menggunakan
+    ide, tulisan, pendapat, maupun karya orang lain tanpa
+    memberikan pengakuan kepada pemilik aslinya. Tindakan ini
+    dapat terjadi secara sengaja maupun tidak sengaja.
+  </p>
+
+  <p>
+    Dalam dunia pendidikan, plagiarisme sering ditemukan
+    ketika seseorang menyalin tugas, makalah, atau artikel
+    dari internet tanpa mencantumkan sumber referensi.
+    Padahal, setiap karya yang digunakan seharusnya
+    mendapatkan pengakuan melalui kutipan atau sitasi.
+  </p>
+
+  <p>
+    Plagiarisme bukan hanya masalah menyalin tulisan secara
+    langsung, tetapi juga dapat terjadi ketika seseorang
+    mengambil gagasan orang lain dan mengakuinya sebagai
+    hasil pemikiran sendiri.
+  </p>
+
+  <h3>1.2 Ciri-Ciri Plagiarisme</h3>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <div class="number">01</div>
+        Menyalin tulisan orang lain tanpa mencantumkan sumber.
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <div class="number">02</div>
+        Menggunakan ide seseorang tanpa memberikan pengakuan.
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <div class="number">03</div>
+        Mengambil gambar atau karya digital tanpa atribusi yang sesuai.
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <div class="number">04</div>
+        Mengubah beberapa kata tanpa mencantumkan referensi.
+      </div>
+    </div>
+
+    <div class="col-md-12">
+      <div class="info-card">
+        <div class="number">05</div>
+        Mengumpulkan karya orang lain dengan mengatasnamakan
+        hasil pekerjaan sendiri.
+      </div>
+    </div>
+
+  </div>
+
+  <h3>1.3 Pentingnya Memahami Plagiarisme</h3>
+
+  <p>
+    Memahami plagiarisme sangat penting, terutama bagi pelajar
+    dan mahasiswa. Dengan mengetahui pengertiannya, seseorang
+    dapat lebih berhati-hati ketika menggunakan informasi dari
+    berbagai sumber.
+  </p>
+
+  <p>
+    Selain itu, pemahaman mengenai plagiarisme dapat membentuk
+    sikap jujur, bertanggung jawab, dan menghargai hasil karya
+    orang lain.
+  </p>
+</section>
+
+<!-- BAB II -->
+<section class="book-section" id="bab2">
+
+  <div class="chapter-number">02</div>
+  <div class="section-label">BAB KEDUA</div>
+
+  <h2 class="chapter-title">Jenis-Jenis Plagiarisme</h2>
+  <div class="chapter-divider"></div>
+
+  <p>
+    Plagiarisme memiliki beberapa jenis yang perlu dipahami
+    agar seseorang dapat menghindari kesalahan dalam membuat
+    suatu karya.
+  </p>
+
+  <h3>2.1 Plagiarisme Langsung</h3>
+
+  <p>
+    Plagiarisme langsung adalah tindakan menyalin tulisan
+    atau karya orang lain secara utuh tanpa mencantumkan
+    sumber aslinya. Contohnya adalah mengambil beberapa
+    paragraf dari artikel internet kemudian memasukkannya
+    ke dalam tugas tanpa memberikan kutipan.
+  </p>
+
+  <h3>2.2 Plagiarisme Sebagian</h3>
+
+  <p>
+    Plagiarisme sebagian terjadi ketika seseorang mengambil
+    beberapa bagian dari karya orang lain tanpa memberikan
+    pengakuan yang sesuai. Contohnya adalah mengambil
+    beberapa kalimat dari jurnal ilmiah dan menggabungkannya
+    ke dalam tulisan pribadi tanpa mencantumkan referensi.
+  </p>
+
+  <h3>2.3 Plagiarisme Parafrasa</h3>
+
+  <p>
+    Plagiarisme parafrasa terjadi ketika seseorang mengubah
+    susunan kalimat atau mengganti beberapa kata dari tulisan
+    orang lain, tetapi tidak mencantumkan sumber gagasan tersebut.
+    Meskipun kalimat sudah diubah, sumber ide tetap harus disebutkan.
+  </p>
+
+  <h3>2.4 Self-Plagiarism</h3>
+
+  <p>
+    Self-plagiarism merupakan penggunaan kembali karya sendiri
+    yang sebelumnya telah dipublikasikan atau dikumpulkan
+    tanpa memberikan penjelasan maupun pengakuan yang sesuai.
+  </p>
+
+  <h3>2.5 Plagiarisme Digital</h3>
+
+  <p>
+    Plagiarisme digital adalah penggunaan konten digital
+    milik orang lain tanpa memberikan atribusi yang tepat.
+    Contohnya menggunakan foto, video, desain grafis,
+    artikel, atau konten media sosial tanpa menyebutkan sumbernya.
+  </p>
+
+  <div class="quote-box">
+    Menghargai karya orang lain merupakan bagian penting
+    dari budaya akademik yang sehat.
+  </div>
+</section>
+
+<!-- BAB III -->
+<section class="book-section" id="bab3">
+
+  <div class="chapter-number">03</div>
+  <div class="section-label">BAB KETIGA</div>
+
+  <h2 class="chapter-title">Penyebab dan Dampak Plagiarisme</h2>
+  <div class="chapter-divider"></div>
+
+  <h3>3.1 Faktor Penyebab Plagiarisme</h3>
+
+  <p>
+    Plagiarisme dapat terjadi karena berbagai faktor.
+    Salah satunya adalah kurangnya pemahaman mengenai cara
+    mengutip dan mencantumkan sumber referensi.
+  </p>
+
+  <h3>1. Kurangnya Pemahaman</h3>
+  <p>
+    Sebagian pelajar dan mahasiswa belum memahami perbedaan
+    antara mengutip, memparafrasakan, dan menyalin karya orang lain.
+  </p>
+
+  <h3>2. Keterbatasan Waktu</h3>
+  <p>
+    Banyaknya tugas yang harus diselesaikan dalam waktu singkat
+    dapat membuat seseorang memilih cara praktis dengan
+    mengambil tulisan dari internet.
+  </p>
+
+  <h3>3. Kemudahan Akses Internet</h3>
+  <p>
+    Internet menyediakan berbagai informasi yang dapat diakses
+    dengan cepat. Namun, kemudahan tersebut dapat disalahgunakan
+    untuk menyalin karya orang lain.
+  </p>
+
+  <h3>4. Kurangnya Kreativitas dan Kepercayaan Diri</h3>
+  <p>
+    Sebagian orang merasa kesulitan menyampaikan pendapat
+    menggunakan bahasa sendiri sehingga lebih memilih
+    mengambil tulisan yang tersedia.
+  </p>
+
+  <h3>5. Keinginan Mendapatkan Hasil Secara Instan</h3>
+  <p>
+    Keinginan menyelesaikan tugas dengan cepat tanpa melalui
+    proses belajar dapat meningkatkan risiko plagiarisme.
+  </p>
+
+  <h3>3.2 Dampak Plagiarisme</h3>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <h3>Kejujuran Akademik</h3>
+        <p>
+          Seseorang tidak menunjukkan kemampuan dan pemikirannya sendiri.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <h3>Kreativitas</h3>
+        <p>
+          Kebiasaan menyalin dapat mengurangi kemampuan berpikir kritis.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <h3>Hak Pemilik Karya</h3>
+        <p>
+          Hasil pemikiran dan usaha seseorang tidak mendapatkan pengakuan.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="info-card">
+        <h3>Sanksi Akademik</h3>
+        <p>
+          Pelaku dapat menerima sanksi sesuai aturan institusi.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>3.3 Plagiarisme dalam Dunia Pendidikan</h3>
+
+  <p>
+    Dalam dunia pendidikan, kejujuran merupakan salah satu
+    nilai penting yang harus diterapkan. Setiap tugas
+    seharusnya menjadi sarana untuk mengembangkan pengetahuan
+    dan kemampuan berpikir.
+  </p>
+
+  <p>
+    Oleh karena itu, pelajar dan mahasiswa perlu membiasakan
+    diri membuat karya berdasarkan pemahaman sendiri serta
+    menggunakan referensi secara bertanggung jawab.
+  </p>
+</section>
+
+<!-- BAB IV -->
+<section class="book-section" id="bab4">
+
+  <div class="chapter-number">04</div>
+  <div class="section-label">BAB KEEMPAT</div>
+
+  <h2 class="chapter-title">Cara Menghindari Plagiarisme</h2>
+  <div class="chapter-divider"></div>
+
+  <p>
+    Menghindari plagiarisme merupakan tanggung jawab setiap
+    orang yang membuat karya tulis maupun karya digital.
+    Terdapat beberapa langkah sederhana yang dapat diterapkan.
+  </p>
+
+  <h3>4.1 Menulis dengan Bahasa Sendiri</h3>
+
+  <p>
+    Ketika mendapatkan informasi dari buku, jurnal, atau internet,
+    pahami terlebih dahulu isi informasi tersebut. Setelah itu,
+    tuliskan kembali menggunakan pemahaman dan susunan kalimat
+    sendiri. Namun, apabila gagasan berasal dari orang lain,
+    sumbernya tetap harus dicantumkan.
+  </p>
+
+  <h3>4.2 Mencantumkan Sumber Referensi</h3>
+
+  <p>
+    Setiap informasi yang berasal dari karya orang lain harus
+    diberikan pengakuan melalui sitasi atau kutipan.
+  </p>
+
+  <div class="info-card">
+    <strong>Contoh sitasi:</strong>
+    <p class="mt-2">
+      Menurut Sugiyono (2019), metode penelitian merupakan cara
+      ilmiah untuk memperoleh data dengan tujuan tertentu.
+    </p>
+    <small class="text-muted">
+      Contoh ilustrasi sitasi. Pastikan detail sumber sesuai
+      dengan buku asli sebelum digunakan.
+    </small>
+  </div>
+
+  <h3>4.3 Menggunakan Kutipan dengan Benar</h3>
+
+  <p>
+    Kutipan langsung digunakan ketika seseorang mengambil
+    kalimat dari sumber asli secara persis. Kalimat tersebut
+    perlu diberi tanda kutip dan dilengkapi identitas sumber
+    sesuai gaya sitasi yang digunakan.
+  </p>
+
+  <h3>4.4 Memeriksa Kembali Tulisan</h3>
+
+  <p>
+    Sebelum mengumpulkan tugas, periksa kembali seluruh isi tulisan.
+    Pastikan tidak ada bagian yang mengambil karya orang lain
+    tanpa mencantumkan sumber. Pemeriksaan dapat dibantu dengan
+    aplikasi pendeteksi kemiripan tulisan, tetapi hasil pemeriksaan
+    tetap perlu ditinjau secara manual.
+  </p>
+
+  <h3>4.5 Menggunakan Teknologi Secara Bijak</h3>
+
+  <p>
+    Teknologi seperti internet dan kecerdasan buatan (AI)
+    dapat membantu seseorang mencari informasi, memahami materi,
+    serta mengembangkan ide.
+  </p>
+
+  <p>
+    Namun, penggunaannya harus tetap memperhatikan kejujuran
+    akademik. Jangan langsung mengakui hasil AI sebagai
+    pemikiran pribadi tanpa memeriksa, memahami, dan mengikuti
+    aturan penggunaan AI yang berlaku.
+  </p>
+</section>
+
+<!-- BAB V -->
+<section class="book-section" id="bab5">
+
+  <div class="chapter-number">05</div>
+  <div class="section-label">BAB KELIMA</div>
+
+  <h2 class="chapter-title">
+    Plagiarisme di Era Digital dan Pentingnya Etika Akademik
+  </h2>
+
+  <div class="chapter-divider"></div>
+
+  <h3>5.1 Perkembangan Plagiarisme di Era Digital</h3>
+
+  <p>
+    Perkembangan teknologi digital telah memberikan banyak
+    kemudahan dalam memperoleh informasi. Saat ini, seseorang
+    dapat menemukan artikel, jurnal, buku elektronik, gambar,
+    dan berbagai sumber pengetahuan hanya melalui internet.
+  </p>
+
+  <p>
+    Namun, kemudahan tersebut juga menimbulkan tantangan baru.
+    Banyak orang yang mengambil informasi dari internet tanpa
+    memperhatikan hak cipta dan kewajiban mencantumkan sumber.
+  </p>
+
+  <p>
+    Oleh karena itu, kemampuan literasi digital sangat diperlukan
+    agar masyarakat dapat menggunakan informasi secara bijak
+    dan bertanggung jawab.
+  </p>
+
+  <h3>5.2 Hubungan AI dengan Plagiarisme</h3>
+
+  <p>
+    Kecerdasan buatan atau Artificial Intelligence (AI)
+    merupakan teknologi yang dapat membantu manusia dalam
+    berbagai kegiatan, termasuk pendidikan.
+  </p>
+
+  <p>
+    AI dapat digunakan untuk mencari ide, menjelaskan materi,
+    memperbaiki tata bahasa, dan membantu menyusun kerangka tulisan.
+  </p>
+
+  <p>
+    Meskipun demikian, penggunaan AI tetap membutuhkan tanggung jawab.
+    Pengguna harus memeriksa kebenaran informasi, mengembangkan
+    hasilnya berdasarkan pemahaman sendiri, dan mengikuti ketentuan
+    akademik mengenai penggunaan AI.
+  </p>
+
+  <div class="quote-box">
+    AI sebaiknya dijadikan alat bantu belajar, bukan sarana
+    untuk menghindari proses berpikir dan mengerjakan tugas
+    secara jujur.
+  </div>
+
+  <h3>5.3 Pentingnya Etika Akademik</h3>
+
+  <p>
+    Etika akademik merupakan prinsip yang mengatur perilaku
+    seseorang dalam kegiatan pendidikan dan penelitian.
+    Salah satu prinsip utamanya adalah kejujuran.
+  </p>
+
+  <p>
+    Dengan menerapkan etika akademik, seseorang akan terbiasa
+    menghargai pendapat, gagasan, dan hasil karya orang lain.
+    Sikap tersebut juga dapat membangun lingkungan pendidikan
+    yang sehat, adil, dan bertanggung jawab.
+  </p>
+
+  <h3>5.4 Peran Mahasiswa dalam Mencegah Plagiarisme</h3>
+
+  <div class="info-card">
+    Mahasiswa dapat berperan aktif dengan cara:
+
+    <ol class="mt-3">
+      <li>Membiasakan diri membaca berbagai sumber.</li>
+      <li>Mengembangkan kemampuan menulis secara mandiri.</li>
+      <li>Menggunakan sitasi dan daftar pustaka dengan benar.</li>
+      <li>Menghargai hak cipta karya orang lain.</li>
+      <li>Menggunakan teknologi dan AI secara bertanggung jawab.</li>
+      <li>Tidak mengumpulkan karya orang lain sebagai hasil pekerjaan sendiri.</li>
+    </ol>
+  </div>
+
+  <h3>5.5 Kesimpulan</h3>
+
+  <p>
+    Plagiarisme merupakan tindakan menggunakan karya, ide,
+    atau pemikiran orang lain tanpa memberikan pengakuan
+    yang semestinya. Tindakan ini dapat terjadi dalam berbagai
+    bentuk, baik melalui tulisan, gambar, maupun konten digital.
+  </p>
+
+  <p>
+    Untuk menghindarinya, setiap orang perlu memahami cara
+    mengutip, melakukan parafrasa, mencantumkan referensi,
+    dan menggunakan teknologi secara bijak.
+  </p>
+
+  <p>
+    Kejujuran akademik bukan hanya tentang menghindari plagiarisme,
+    tetapi juga tentang menghargai proses belajar dan hasil
+    pemikiran orang lain.
+  </p>
+
+  <p>
+    Dengan demikian, mahasiswa diharapkan mampu menghasilkan
+    karya yang berkualitas, orisinal, dan dapat dipertanggungjawabkan.
+  </p>
+
+</section>
+
+<!-- DAFTAR PUSTAKA -->
+<section class="book-section" id="daftarpustaka">
+
+  <div class="section-label">REFERENSI</div>
+  <h2 class="chapter-title">Daftar Pustaka</h2>
+  <div class="chapter-divider"></div>
+
+  <p>
+    American Psychological Association. (2020).
+    <em>Publication Manual of the American Psychological Association</em>
+    (7th ed.). American Psychological Association.
+  </p>
+
+  <p>
+    Committee on Publication Ethics (COPE).
+    <em>Core Practices.</em>
+    <a href="https://publicationethics.org/core-practices" target="_blank">
+      https://publicationethics.org/core-practices
+    </a>
+  </p>
+
+  <p>
+    UNESCO. (2023).
+    <em>Guidance for Generative AI in Education and Research.</em>
+    UNESCO.
+  </p>
+
+  <p>
+    Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi
+    Republik Indonesia. (2021). Peraturan Menteri Pendidikan,
+    Kebudayaan, Riset, dan Teknologi Nomor 39 Tahun 2021 tentang
+    Integritas Akademik dalam Menghasilkan Karya Ilmiah.
+  </p>
+
+</section>
+
+<!-- TENTANG PENULIS -->
+<section class="book-section" id="tentang">
+
+  <div class="section-label">PROFIL PENULIS</div>
+  <h2 class="chapter-title">Tentang Penulis</h2>
+  <div class="chapter-divider"></div>
+
+  <h3>Rovino Desta Orlando</h3>
+
+  <p>
+    Penulis merupakan mahasiswa yang memiliki ketertarikan
+    terhadap perkembangan teknologi digital, pendidikan,
+    dan pemanfaatan kecerdasan buatan dalam kegiatan pembelajaran.
+  </p>
+
+  <p>
+    Melalui buku ini, penulis berharap dapat memberikan
+    pemahaman kepada pembaca mengenai pentingnya menghindari
+    plagiarisme serta membangun budaya kejujuran dalam
+    dunia pendidikan.
+  </p>
+
+  <div class="quote-box mt-5">
+    "Karya yang baik bukan hanya dinilai dari hasilnya,
+    tetapi juga dari kejujuran dalam proses pembuatannya."
+  </div>
+
+</section>
+
+<!-- PENUTUP -->
+<section class="closing">
+
+  <div class="section-label gold-text">
+    PESAN PENUTUP
+  </div>
+
+  <h2 class="display-5 mt-3 mb-4">
+    Hargai Karya,<br>
+    Bangun Kejujuran.
+  </h2>
+
+  <p class="text-center mx-auto"
+    style="max-width:600px;color:#d5dce4;">
+
+    Jadilah generasi yang mampu berpikir kritis,
+    berkarya secara mandiri, dan menggunakan teknologi
+    dengan penuh tanggung jawab.
+
+  </p>
+
+  <div class="cover-line mx-auto"></div>
+
+  <p class="text-center gold-text fw-bold">
+    END OF BOOK
+  </p>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <strong>ROVINO DESTA ORLANDO</strong>
+
+  <div class="mt-2">
+    <a href="https://www.rovinodestaorlandogaleri.com"
+      target="_blank">
+      www.rovinodestaorlandogaleri.com
+    </a>
+  </div>
+
+  <div class="mt-3">
+    © 2026 • All Rights Reserved
+  </div>
+
+  <div class="mt-2">
+    Buku Digital | Literasi Digital dan Etika Akademik
+  </div>
+
+</footer>
+
+<!-- TOMBOL BACK TO TOP -->
+<button id="backToTop"
+  title="Kembali ke atas"
+  aria-label="Kembali ke halaman paling atas">
+  ↑
+</button>
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- SCRIPT BACK TO TOP -->
+<script>
+
+const backToTop = document.getElementById("backToTop");
+
+// Tampilkan tombol ketika halaman digulir
+window.addEventListener("scroll", function() {
+
+  if (window.scrollY > 300) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
+
+});
+
+// Klik tombol untuk kembali ke atas
+backToTop.addEventListener("click", function() {
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
+</script>
+
+</body>
+</html>
+
